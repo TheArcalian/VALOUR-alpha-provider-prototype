@@ -1,0 +1,8 @@
+{
+  "serviceName": "VALOUR Provider Portal",
+  "plugins": {
+    "govuk-frontend": {
+      "rebrand": true
+    }
+  }
+}

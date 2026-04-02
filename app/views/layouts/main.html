@@ -1,0 +1,82 @@
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% set currentPath = ((currentUrl or "/").split("?")[0]) %}
+{% set signedIn = auth and auth.isSignedIn %}
+{% set isLogin = currentPath == "/login" %}
+{% set isDashboard = currentPath == "/" or currentPath == "/referrals" %}
+{% set isProfile = currentPath == "/profile" %}
+{% set showBackLink = not isLogin and not isDashboard %}
+
+{% block beforeContent %}
+  <div class="govuk-width-container govuk-!-padding-top-3">
+    {{ govukPhaseBanner({
+      tag: {
+        text: "Alpha"
+      },
+      html: "This is a prototype and not a live service."
+    }) }}
+  </div>
+
+  {% if showBackLink %}
+    <div class="govuk-width-container govuk-!-padding-top-2">
+      {{ govukBackLink({
+        text: "Back",
+        href: "/"
+      }) }}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk",
+    containerClasses: "govuk-width-container"
+  }) }}
+
+  {% if signedIn %}
+    {{ govukServiceNavigation({
+      serviceName: "VALOUR",
+      navigation: [
+        {
+          href: "/",
+          text: "Referrals",
+          current: isDashboard
+        },
+        {
+          href: "/profile",
+          text: "Your profile",
+          current: isProfile
+        }
+      ],
+      slots: {
+        navigationEnd: '<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="/logout">Sign out</a></li>'
+      }
+    }) }}
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {{ govukFooter({
+    meta: {
+      items: [
+        {
+          href: "#",
+          text: "Privacy"
+        },
+        {
+          href: "#",
+          text: "Accessibility"
+        },
+        {
+          href: "#",
+          text: "Cookies"
+        }
+      ]
+    }
+  }) }}
+{% endblock %}

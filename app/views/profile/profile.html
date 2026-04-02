@@ -1,0 +1,160 @@
+{% extends "layouts/main.html" %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% block pageTitle %}
+  Your profile - VALOUR Provider Portal
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper valour-page-shell" id="main-content">
+      <header class="valour-page-header">
+        <div>
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-2">Provider Profile</h1>
+        </div>
+      </header>
+
+      <nav class="valour-profile-nav" aria-label="Profile sections">
+        <a
+          class="govuk-link valour-profile-nav__link{% if activeTab == 'organisation' %} valour-profile-nav__link--current{% endif %}"
+          href="/profile"
+          {% if activeTab == 'organisation' %}aria-current="page"{% endif %}
+        >
+          Organisation details
+        </a>
+        <a
+          class="govuk-link valour-profile-nav__link{% if activeTab == 'services' %} valour-profile-nav__link--current{% endif %}"
+          href="/profile?tab=services"
+          {% if activeTab == 'services' %}aria-current="page"{% endif %}
+        >
+          Services and coverage
+        </a>
+      </nav>
+
+      {% if activeTab == "organisation" %}
+        {{ govukSummaryList({
+          classes: "valour-summary-list",
+          rows: [
+            {
+              key: { text: "Organisation name" },
+              value: { text: profile.organisationName },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "organisation name" }] }
+            },
+            {
+              key: { text: "Primary contact email" },
+              value: { text: profile.primaryContactEmail },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "primary contact email" }] }
+            },
+            {
+              key: { text: "Provider summary" },
+              value: { text: profile.providerSummary },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "provider summary" }] }
+            },
+            {
+              key: { text: "Primary contact phone" },
+              value: { text: profile.primaryContactPhone },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "primary contact phone" }] }
+            },
+            {
+              key: { text: "Website link" },
+              value: { text: profile.website },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "website link" }] }
+            },
+            {
+              key: { text: "Provider type" },
+              value: { text: profile.providerType }
+            },
+            {
+              key: { text: "Referral handling inbox" },
+              value: { text: profile.referralInbox },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "referral handling inbox" }] }
+            },
+            {
+              key: { text: "Directory visibility" },
+              value: { text: profile.directoryVisibility },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "directory visibility" }] }
+            },
+            {
+              key: { text: "Last updated" },
+              value: { text: profile.lastUpdated }
+            }
+          ]
+        }) }}
+      {% else %}
+        {% set serviceTypesHtml %}
+          <div class="valour-tag-row">
+            {% for item in profile.serviceTypes %}
+              {{ govukTag({
+                text: item,
+                classes: "valour-profile-tag"
+              }) }}
+            {% endfor %}
+          </div>
+        {% endset %}
+
+        {% set subAreasHtml %}
+          <div class="valour-tag-row">
+            {% for item in profile.serviceSubAreas %}
+              <span class="valour-chip">{{ item }}</span>
+            {% endfor %}
+          </div>
+        {% endset %}
+
+        {% set coverageHtml %}
+          <div class="valour-coverage-list">
+            {% for location in profile.coverageLocations %}
+              <div class="valour-coverage-item">
+                {{ govukTag({
+                  text: location.mode,
+                  classes: "valour-profile-tag valour-profile-tag--small"
+                }) }}
+                <span class="govuk-body-s">{{ location.name }} | {{ location.distance }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endset %}
+
+        {{ govukSummaryList({
+          classes: "valour-summary-list",
+          rows: [
+            {
+              key: { text: "Service types" },
+              value: { html: serviceTypesHtml },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "service types" }] }
+            },
+            {
+              key: { text: "Service sub-areas" },
+              value: { html: subAreasHtml },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "service sub-areas" }] }
+            },
+            {
+              key: { text: "Coverage locations" },
+              value: { html: coverageHtml },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "coverage locations" }] }
+            },
+            {
+              key: { text: "Handoff options" },
+              value: { text: profile.handoffOptions },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "handoff options" }] }
+            },
+            {
+              key: { text: "Eligibility and access" },
+              value: { text: profile.eligibility },
+              actions: { items: [{ href: "#", text: "Edit", visuallyHiddenText: "eligibility and access" }] }
+            },
+            {
+              key: { text: "Last updated" },
+              value: { text: profile.lastUpdated }
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <div class="govuk-button-group govuk-!-margin-top-6">
+        <a class="govuk-button" data-module="govuk-button" href="#">Edit profile</a>
+        <a class="govuk-button govuk-button--secondary" data-module="govuk-button" href="/logout">Sign out</a>
+      </div>
+    </main>
+  </div>
+{% endblock %}

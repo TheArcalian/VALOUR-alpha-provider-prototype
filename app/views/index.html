@@ -1,0 +1,149 @@
+{% extends "layouts/main.html" %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Referrals - VALOUR Provider Portal
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper valour-page-shell" id="main-content">
+      <header class="valour-page-header">
+        <div>
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-2">Welcome to VALOUR Provider portal.</h1>
+          <p class="govuk-body govuk-!-margin-bottom-0">Requests sent by veterans via warm or mid handoff.</p>
+        </div>
+      </header>
+
+      <section class="valour-dashboard-toolbar" aria-label="Filter referrals">
+        <form method="get" action="/" class="valour-filter-grid">
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <label class="govuk-label govuk-label--s" for="q">Search</label>
+            <input class="govuk-input" id="q" name="q" type="text" value="{{ filters.q }}" placeholder="Name, reference, topic...">
+          </div>
+
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <label class="govuk-label govuk-label--s" for="status">Status</label>
+            <select class="govuk-select" id="status" name="status">
+              <option value="">All</option>
+              {% for option in statusOptions %}
+                <option value="{{ option }}" {% if filters.status == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <label class="govuk-label govuk-label--s" for="service">Service</label>
+            <select class="govuk-select valour-filter-select" id="service" name="service">
+              {% for option in serviceOptions %}
+                <option value="{% if option == 'Any' %}{% else %}{{ option }}{% endif %}" {% if filters.service == option or (filters.service == '' and option == 'Any') %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="valour-filter-actions">
+            <button class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button" type="submit">Apply</button>
+            <a class="govuk-link" href="/">Clear</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="valour-dashboard-grid">
+        <div class="valour-panel">
+          <div class="valour-panel__header">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Inbox</h2>
+            <p class="govuk-body-s govuk-!-margin-bottom-0">{{ referralCounts.total }} total | {{ referralCounts.new }} new</p>
+          </div>
+
+          <div class="valour-referral-list">
+            {% if referrals.length %}
+              {% for referral in referrals %}
+                <a
+                  class="valour-referral-card{% if selectedReferral and selectedReferral.id == referral.id %} valour-referral-card--selected{% endif %}"
+                  href="/?q={{ filters.q | urlencode }}&status={{ filters.status | urlencode }}&service={{ filters.service | urlencode }}&referral={{ referral.id }}"
+                >
+                  <div class="valour-referral-card__top">
+                    {{ govukTag({
+                      text: referral.status,
+                      classes: "valour-status-tag valour-status-tag--" + (referral.status | lower | replace(" ", "-"))
+                    }) }}
+                    <span class="govuk-body-s govuk-!-margin-bottom-0">{{ referral.reference }}</span>
+                  </div>
+                  <h3 class="govuk-heading-s govuk-!-margin-bottom-1">{{ referral.title }}</h3>
+                  <p class="govuk-body-s govuk-!-margin-bottom-1">Ref: {{ referral.reference }} | {{ referral.submittedAgo }}</p>
+                  <p class="govuk-body-s govuk-!-margin-bottom-2">Shared with {{ portal.profile.organisationName }} and {{ referral.sharedBy }}</p>
+                  <div class="valour-tag-row">
+                    <span class="valour-chip">{{ referral.service }}</span>
+                  </div>
+                </a>
+              {% endfor %}
+            {% else %}
+              <div class="valour-empty-state">
+                <p class="govuk-body govuk-!-margin-bottom-1">No referrals match those filters.</p>
+                <p class="govuk-body-s govuk-!-margin-bottom-0">Clear the filters to see the full inbox.</p>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="valour-panel">
+          <div class="valour-panel__header">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Referral details</h2>
+            <p class="govuk-body-s govuk-!-margin-bottom-0">{% if selectedReferral %}{{ selectedReferral.reference }}{% else %}No referral selected{% endif %}</p>
+          </div>
+
+          {% if selectedReferral %}
+            <div class="valour-detail-grid">
+              <div class="valour-detail-row">
+                <span class="govuk-body-s">Status</span>
+                <div>
+                  {{ govukTag({
+                    text: selectedReferral.status,
+                    classes: "valour-status-box valour-status-box--" + (selectedReferral.status | lower | replace(" ", "-"))
+                  }) }}
+                  <a class="govuk-link govuk-!-font-size-16" href="#">Update</a>
+                </div>
+              </div>
+
+              <div class="valour-detail-row">
+                <span class="govuk-body-s">Shared contact details</span>
+                <div class="govuk-body-s">
+                  <div>Name: {{ selectedReferral.contactName }}</div>
+                  <div>Email: {{ selectedReferral.contactEmail }}</div>
+                  <div>Phone: {{ selectedReferral.contactPhone }}</div>
+                </div>
+              </div>
+
+              <div class="valour-detail-row">
+                <span class="govuk-body-s">Support needs</span>
+                <div class="govuk-body-s">
+                  <div>Service type: {{ selectedReferral.tags[0] }}</div>
+                  <div>Sub-area: {{ selectedReferral.service }}</div>
+                </div>
+              </div>
+
+              <div class="valour-detail-row">
+                <span class="govuk-body-s">Location</span>
+                <div class="govuk-body-s">{{ selectedReferral.location }}</div>
+              </div>
+
+              <div class="valour-detail-row">
+                <span class="govuk-body-s">Additional info</span>
+                <div class="govuk-body-s">{{ selectedReferral.additionalInfo }}</div>
+              </div>
+            </div>
+
+            <div class="valour-detail-actions">
+              <a class="govuk-link" href="#">Open email thread</a>
+              <a class="govuk-link" href="#">Download summary</a>
+            </div>
+          {% else %}
+            <div class="valour-empty-state">
+              <p class="govuk-body govuk-!-margin-bottom-0">Select a referral to see its details.</p>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </div>
+{% endblock %}

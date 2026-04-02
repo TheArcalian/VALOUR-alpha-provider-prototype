@@ -1,0 +1,296 @@
+:root {
+  --valour-border: #d8dde0;
+  --valour-muted: #6f777b;
+  --valour-surface: #ffffff;
+  --valour-blue: #1d70b8;
+  --valour-green: #00703c;
+  --valour-orange: #f47738;
+  --valour-grey: #505a5f;
+}
+
+/* Shared page layout */
+.valour-page-shell {
+  padding-top: 18px;
+}
+
+.valour-page-header {
+  margin-bottom: 24px;
+}
+
+.valour-login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.valour-login-panel {
+  background: var(--valour-surface);
+}
+
+.valour-side-card,
+.valour-panel {
+  border: 1px solid var(--valour-border);
+  background: #ffffff;
+}
+
+.valour-side-card {
+  padding: 20px;
+}
+
+.valour-side-card__meta {
+  border-top: 1px solid var(--valour-border);
+  margin-top: 20px;
+  padding-top: 16px;
+  color: var(--valour-muted);
+}
+
+.valour-login-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.valour-input {
+  max-width: 28rem;
+}
+
+/* Dashboard */
+.valour-dashboard-toolbar {
+  margin-bottom: 20px;
+}
+
+.valour-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.35fr) minmax(190px, 0.85fr) minmax(240px, 1fr) auto;
+  column-gap: 32px;
+  row-gap: 16px;
+  align-items: end;
+}
+
+.valour-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: end;
+  padding-bottom: 0;
+}
+
+.valour-filter-grid .govuk-input,
+.valour-filter-grid .govuk-select {
+  border-width: 2px;
+  border-radius: 0;
+}
+
+.valour-filter-select {
+  width: 100%;
+}
+
+.valour-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.valour-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--valour-border);
+}
+
+.valour-referral-list {
+  padding: 12px;
+}
+
+.valour-referral-card {
+  display: block;
+  background: var(--valour-surface);
+  border: 1px solid var(--valour-border);
+  padding: 14px;
+  margin-bottom: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.valour-referral-card:hover {
+  border-color: var(--valour-blue);
+  box-shadow: 0 0 0 1px var(--valour-blue);
+  text-decoration: none;
+}
+
+.valour-referral-card--selected {
+  border-color: var(--valour-blue);
+  box-shadow: inset 4px 0 0 var(--valour-blue);
+}
+
+.valour-referral-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.valour-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.valour-status-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  margin-right: 16px;
+  vertical-align: middle;
+}
+
+.valour-status-tag,
+.valour-status-box--new {
+  background: var(--valour-blue);
+  color: #ffffff;
+}
+
+.valour-status-tag--in-progress,
+.valour-status-box--in-progress {
+  background: var(--valour-orange);
+  color: #ffffff;
+}
+
+.valour-status-tag--closed,
+.valour-status-box--closed {
+  background: var(--valour-green);
+  color: #ffffff;
+}
+
+.valour-tag-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.valour-chip {
+  border: 1px solid #b1b4b6;
+  background: #ffffff;
+  color: #505a5f;
+  padding: 4px 10px;
+}
+
+.valour-detail-grid {
+  padding: 12px 16px 4px;
+}
+
+.valour-detail-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--valour-border);
+}
+
+.valour-detail-actions {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 14px 16px 18px;
+}
+
+.valour-empty-state {
+  padding: 18px 16px;
+  background: var(--valour-surface);
+}
+
+/* Provider profile */
+.valour-profile-nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--valour-border);
+}
+
+.valour-profile-nav__link {
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: -13px;
+  border-bottom: 4px solid transparent;
+  color: #1d70b8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.valour-profile-nav__link:visited,
+.valour-profile-nav__link:hover,
+.valour-profile-nav__link:active {
+  color: #1d70b8;
+  text-decoration: none;
+}
+
+.valour-profile-nav__link--current {
+  color: #0b0c0c;
+  text-decoration: none;
+  border-bottom-color: #1d70b8;
+}
+
+.valour-coverage-list {
+  display: grid;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.valour-coverage-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.valour-coverage-item .govuk-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.valour-profile-tag {
+  margin-bottom: 0;
+  padding: 4px 8px 3px;
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.valour-profile-tag--small {
+  font-size: 12px;
+  line-height: 1.1;
+  padding: 3px 7px 2px;
+}
+
+@media (max-width: 900px) {
+  .valour-login-layout,
+  .valour-dashboard-grid,
+  .valour-filter-grid,
+  .valour-detail-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .valour-panel__header,
+  .valour-referral-card__top,
+  .valour-filter-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .valour-status-box {
+    margin-bottom: 10px;
+  }
+}

@@ -1,0 +1,80 @@
+{% extends "layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+  Sign in - VALOUR Provider Portal
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper valour-page-shell" id="main-content">
+      {% if errors and errors.length %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors
+        }) }}
+      {% endif %}
+
+      <div class="valour-login-layout">
+        <section class="valour-login-panel">
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-5">Welcome to VALOUR Provider portal.</h1>
+
+          <form method="post" action="/login" novalidate>
+            <div class="govuk-form-group{% if fieldErrors.email %} govuk-form-group--error{% endif %}">
+              <label class="govuk-label govuk-label--s" for="email">Email address</label>
+              <div class="govuk-hint">For example, referrals@organisation.org</div>
+              {% if fieldErrors.email %}
+                <p class="govuk-error-message">Enter your email address</p>
+              {% endif %}
+              <input class="govuk-input valour-input" id="email" name="email" type="email" value="{{ values.email }}">
+            </div>
+
+            <div class="govuk-form-group{% if fieldErrors.password %} govuk-form-group--error{% endif %}">
+              <label class="govuk-label govuk-label--s" for="password">Password</label>
+              {% if fieldErrors.password %}
+                <p class="govuk-error-message">Enter your password</p>
+              {% endif %}
+              <input class="govuk-input valour-input" id="password" name="password" type="password">
+            </div>
+
+            <div class="govuk-button-group govuk-!-margin-top-5">
+              {{ govukButton({
+                text: "Sign in"
+              }) }}
+
+              {{ govukButton({
+                text: "Clear",
+                classes: "govuk-button--secondary",
+                attributes: {
+                  type: "reset"
+                }
+              }) }}
+            </div>
+
+            <div class="valour-login-links">
+              <a class="govuk-link" href="#">Forgot your password?</a>
+              <a class="govuk-link" href="#">Get help</a>
+            </div>
+          </form>
+        </section>
+
+        <aside class="valour-side-card" aria-labelledby="what-you-can-do-title">
+          <h2 class="govuk-heading-s" id="what-you-can-do-title">What you can do</h2>
+
+          <ul class="govuk-list govuk-list--bullet govuk-!-font-size-16">
+            <li>View referrals sent through VALOUR</li>
+            <li>Update referral status</li>
+            <li>Edit your directory listing</li>
+            <li>Manage multiple locations and service areas</li>
+          </ul>
+
+          <div class="valour-side-card__meta">
+            <p class="govuk-body-s govuk-!-margin-bottom-1">Use test data only (email|password). Do not enter real personal information.</p>
+            <p class="govuk-body-s govuk-!-margin-bottom-0">Access is protected by a prototype password prompt.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+{% endblock %}
